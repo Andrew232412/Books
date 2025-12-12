@@ -1,50 +1,133 @@
-# Welcome to your Expo app 👋
+# Books App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native application for browsing a book library with detailed information about each book.
 
-## Get started
+## Technologies
 
-1. Install dependencies
+- **React Native** with **Expo** (SDK 54)
+- **TypeScript**
+- **Expo Router** for navigation
+- **Firebase Remote Config** for fetching book data
+- **React Native Firebase** for Firebase integration
 
-   ```bash
-   npm install
-   ```
+## Installation
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1. Install dependencies:
 
 ```bash
-npm run reset-project
+yarn install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+or
 
-## Learn more
+```bash
+npm install
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+2. Start the app:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+yarn start
+```
 
-## Join the community
+or
 
-Join our community of developers creating universal apps.
+```bash
+npm start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Running
+
+After starting, select a platform:
+
+- **iOS**: Press `i` or select from menu
+- **Android**: Press `a` or select from menu
+- **Web**: Press `w` or select from menu
+
+## Project Structure
+
+```
+modules/
+├── home/              # Home screen with book library
+├── details/           # Book details screen
+└── shared/
+    ├── components/    # Reusable components
+    │   ├── BookCard/
+    │   ├── BookSection/
+    │   ├── Carousel/
+    │   ├── SplashScreen/
+    │   └── BookCoverItem/
+    ├── hooks/         # Custom hooks
+    ├── services/      # Services (Firebase)
+    ├── config/        # Configuration (mock data)
+    ├── theme/         # Design system (colors & typography)
+    └── types/         # TypeScript types
+```
+
+## Theme
+
+The project uses a centralized theme system (`modules/shared/theme/theme.ts`) for colors and typography.
+
+**Example:**
+
+```typescript
+import { theme } from "@shared/theme";
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: theme.color.white,
+  },
+  title: {
+    ...theme.typography.bold24,
+    color: theme.color.black,
+  },
+});
+```
+
+## Firebase Remote Config
+
+The app uses Firebase Remote Config to fetch book data. Data is stored in the `json_data` parameter as JSON.
+
+### Important: Expo Go Limitations
+
+**Firebase Remote Config only works in native builds** (development build or production build via EAS).
+
+In **Expo Go**, the app automatically falls back to mock data from `modules/shared/config/mockData.ts`. This happens because `@react-native-firebase` requires native modules that are not available in Expo Go.
+
+### Firebase Setup
+
+1. Ensure Firebase configuration files are present:
+
+   - `google-services.json` (for Android)
+   - `GoogleService-Info.plist` (for iOS)
+
+2. In Firebase Console, create a Remote Config parameter with key `json_data`
+
+3. Set the value as a JSON string with book data (see format in `modules/shared/config/mockData.ts`)
+
+4. To use Firebase in the app, you need to create a **development build**:
+
+```bash
+eas build --profile development --platform ios
+# or
+eas build --profile development --platform android
+```
+
+## Development
+
+The project uses a modular architecture with separation into:
+
+- Components (`.tsx`, `.styles.ts`, `.types.ts`, `index.ts`)
+- Services
+- Hooks
+- Types
+
+All components follow a unified file structure for better code organization.
+
+## Scripts
+
+- `yarn start` - Start Expo dev server
+- `yarn android` - Run on Android
+- `yarn ios` - Run on iOS
+- `yarn web` - Run in browser
+- `yarn lint` - Run linter
